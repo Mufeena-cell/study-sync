@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study sync</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background: #
+      ;
+    }
+    header {
+      background: #0c0c0c;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+    .tab-container {
+      display: flex;
+      justify-content: space-around;
+      background: #e0e0e0;
+      padding: 0.6rem 0;
+    }
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 0.8rem;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .tab.active {
+      background: white;
+      border-bottom: 3px solid #0a0b0b;
+    }
+    .content {
+      display: none;
+      padding: 1rem;
+    }
+    .content.active {
+      display: block;
+    }
+    input, textarea, select, button {
+      display: block;
+      width: 100%;
+      padding: 0.6rem;
+      margin: 0.4rem 0;
+      border: 1px solid #0a0101;
+      border-radius: 6px;
+    }
+    button {
+      background: #04090f;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #040608;
+    }
+    .section {
+      margin-bottom: 1.2rem;
+      background: white;
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <header>📚 Study sync</header>
+
+  <div class="tab-container">
+    <div class="tab-buttons" onclick="openTab('portions')">Subjects</div>
+    <div class="tab-buttons" onclick="openTab('tests')">Upcoming Tests</div>
+    <div class="tab-buttons" onclick="openTab('marks')">Marks Upload</div>
+  </div>
+
+  <!-- Subjects Tab -->
+  <div id="subjects" class="content active">
+    <div class="divisions">
+      <h3>Add Subject</h3>
+      <input type="text" id="subjectName" placeholder="Enter subject name">
+      <button onclick="addSubject()">Add Subject</button>
+      <input type="text" id="chapterName" placeholder="Enter Chapter name">
+      <button onclick="addChapter()">Add Chapter</button>
+      <input type="text" id="subjectName" placeholder="Enter portion completed">
+      <button onclick="addPortion()">Add Portion</button>
+      <input type="date" id="date" placeholder="Enter date of completion">
+      <button onclick="date()">Save Portion</button>
+
+      
+    
+      <div id="subjectList"></div>
+    </div>
+  </div>
+
+  <!-- Upcoming Tests Tab -->
+  <div id="tests" class="content active">
+    <div class="divisions">
+      <h3>Add Upcoming Test</h3>
+      <input type="text" id="testSubject" placeholder="Subject">
+      <input type="date" id="testDate">
+      <textarea id="testDetails" placeholder="Enter topics or portion details"></textarea>
+      <button onclick="addTest()">Add Test</button>
+      <div id="testList"></div>
+    </div>
+  </div>
+
+  <!-- Marks Upload Tab -->
+  <div id="marks" class="content active">
+    <div class="divisions">
+      <h3>Upload Marks</h3>
+      <input type="text" id="markSubject" placeholder="Subject">
+      <input type="number" id="markScore" placeholder="Marks Scored">
+      <input type="number" id="markTotal" placeholder="Total Marks">
+      <button onclick="uploadMarks()">Save Marks</button>
+      <div id="marksList"></div>
+    </div>
+  </div>
+
+  <script>
+    // Tab Switching
+    function openTab() {
+      document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
